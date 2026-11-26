@@ -1,0 +1,31 @@
+<div class="login-container">
+  <h2>Task Management Application</h2>
+  <h3>Login</h3>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label>Username</label>
+    <input type="text" formControlName="username" placeholder="Enter username">
+
+    @if (loginForm.get('username')?.touched && loginForm.get('username')?.hasError('required')) {
+      <p class="error">Username is required</p>
+    }
+
+    @if (loginForm.get('username')?.touched && loginForm.get('username')?.hasError('minlength')) {
+      <p class="error">Minimum 3 characters required</p>
+    }
+
+    <label>Password</label>
+    <input type="password" formControlName="password" placeholder="Enter password">
+
+    @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')) {
+      <p class="error">Password is required</p>
+    }
+
+    @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('minlength')) {
+      <p class="error">Minimum 8 characters required</p>
+    }
+
+    <p class="error">{{ errorMessage }}</p>
+    <button type="submit">Login</button>
+  </form>
+</div>

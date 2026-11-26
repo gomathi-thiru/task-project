@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Learn Angular",
+    "description": "Understand Angular components",
+    "status": "Pending",
+    "priority": "High",
+    "dueDate": "2026-11-28"
+  },
+  {
+    "id": 2,
+    "title": "Practice Reactive Forms",
+    "description": "Learn form validation",
+    "status": "In Progress",
+    "priority": "Medium",
+    "dueDate": "2026-11-29"
+  },
+  {
+    "id": 3,
+    "title": "Learn RxJS",
+    "description": "Understand Observables",
+    "status": "Completed",
+    "priority": "Low",
+    "dueDate": "2026-11-30"
+  }
+]
