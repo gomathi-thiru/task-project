@@ -30,6 +30,9 @@ export class Dashboard implements OnInit {
 
       this.tasks = data;
       this.totalTasks = data.length;
+      this.pendingTasks = data.filter(task => task.status === 'Pending').length;
+      this.completedTasks = data.filter(task => task.status === 'Completed').length;
+      this.inProgressTasks = data.filter(task => task.status === 'In Progress').length;
     });
   }
 }

@@ -51,6 +51,33 @@ export class TaskService {
     this.saveTasks(updatedTasks);
   }
 
+  // delete the task
+  deleteTask(id: number) {
+    const updatedTasks = this.taskSubject.value.filter(
+      task => task.id !== id
+    );
+
+    this.taskSubject.next(updatedTasks);
+    this.saveTasks(updatedTasks);
+  }
+
+  // Update task
+  updateTask(updatedTask: Task) {
+    const updatedTasks = this.taskSubject.value.map(
+      task => task.id === updatedTask.id ? updatedTask : task
+    );
+
+    this.taskSubject.next(updatedTasks);
+    this.saveTasks(updatedTasks);
+  }
+
+  // get task by ID
+  getTaskById(id: number) {
+    return this.taskSubject.value.find(
+      task => task.id === id
+    );
+  }
+
   // Save tasks in localStorage
   private saveTasks(tasks: Task[]) {
 

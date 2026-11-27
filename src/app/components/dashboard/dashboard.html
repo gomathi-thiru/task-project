@@ -1,1 +1,39 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+
+  <h2>Welcome to Task Management</h2>
+  <p>Manage your daily activities easily.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Total Tasks</h3>
+      <h1>{{ totalTasks }}</h1>
+    </div>
+    <div class="card">
+      <h3>Pending</h3>
+      <h1>{{ pendingTasks }}</h1>
+    </div>
+    <div class="card">
+      <h3>In Progress</h3>
+      <h1>{{ inProgressTasks }}</h1>
+    </div>
+    <div class="card">
+      <h3>Completed</h3>
+      <h1>{{ completedTasks }}</h1>
+    </div>
+
+  </div>
+
+  <a routerLink="/tasks">View All Tasks</a>
+
+  <br><br>
+
+  <a routerLink="/tasks/add">Add New Task</a>
+
+<nav>
+  <a routerLink="/dashboard">Dashboard</a>
+  <a routerLink="/tasks">Tasks</a>
+  <a routerLink="/tasks/add">Add Task</a>
+  <a routerLink="/profile">Profile</a>
+</nav>
+
+</div>

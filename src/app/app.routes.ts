@@ -22,4 +22,12 @@ export const routes: Routes = [
       import('./components/dashboard/dashboard')
         .then(m => m.Dashboard)
   },
+
+  {
+    path: 'tasks',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./components/task-list/task-list')
+        .then(m => m.TaskList)
+  },
 ];
