@@ -37,7 +37,7 @@ export class TaskList implements OnInit {
     get filteredTasks() {
         return this.tasks.filter(task => {
             const matchesSearch = task.title.toLowerCase().includes(this.searchText.toLowerCase());
-            const matchesStatus = task.status === 'All' ||  task.status === this.selectedStatus;
+            const matchesStatus = this.selectedStatus === 'All' || task.status === this.selectedStatus;
 
             return matchesSearch && matchesStatus;
         })
@@ -50,11 +50,11 @@ export class TaskList implements OnInit {
     }
   }
 
-  editTask(id: number) {
-    this.router.navigate(['/tasks/edit', id]);
-  }
+    editTask(id: number) {
+        this.router.navigate(['/tasks/edit', id]);
+    }
 
-  viewTask(id: number) {
-    this.router.navigate(['/tasks', id]);
-  }
+    viewTask(id: number) {
+        this.router.navigate(['/tasks', id]);
+    }
 }

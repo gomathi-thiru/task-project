@@ -81,37 +81,51 @@ export class TaskForm implements OnInit {
   }
 
   onSubmit() {
+
     if (this.taskForm.invalid) {
-      this.taskForm.markAllAsTouched();
-      return;
+        this.taskForm.markAllAsTouched();
+        return;
     }
 
     const formValue = this.taskForm.getRawValue();
 
     if (this.isEditMode && this.taskId !== null) {
 
-      const updatedTask: Task = {
-        id: this.taskId,
-        title: formValue.title!,
-        description: formValue.description!,
-        priority: formValue.priority!,
-        status: formValue.status!,
-        dueDate: formValue.dueDate!
-      };
-      this.taskService.updateTask(updatedTask);
-    } else {
-      const newTask: Task = {
-        id: Date.now(),
-        title: formValue.title!,
-        description: formValue.description!,
-        priority: formValue.priority!,
-        status: formValue.status!,
-        dueDate: formValue.dueDate!
-      };
+        // Update existing task
+        const updatedTask: Task = {
+            id: this.taskId,
+            title: formValue.title!,
+            description: formValue.description!,
+            priority: formValue.priority!,
+            status: formValue.status!,
+            dueDate: formValue.dueDate!
+        };
 
-      this.taskService.addTask(newTask);
+        this.taskService.updateTask(updatedTask);
+
+    } else {
+
+        // Get existing tasks without subscribing
+        const tasks = this.taskService.getTasksSnapshot();
+
+        // Generate sequential ID
+        const newId = tasks.length > 0
+            ? Math.max(...tasks.map(task => task.id)) + 1
+            : 1;
+
+        // Create new task
+        const newTask: Task = {
+            id: newId,
+            title: formValue.title!,
+            description: formValue.description!,
+            priority: formValue.priority!,
+            status: formValue.status!,
+            dueDate: formValue.dueDate!
+        };
+
+        this.taskService.addTask(newTask);
     }
 
     this.router.navigate(['/tasks']);
-  }
+}
 }

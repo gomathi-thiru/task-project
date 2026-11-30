@@ -1,0 +1,31 @@
+<div class="details-container">
+
+  @if (task) {
+    <h2>Task Details</h2>
+    <h3>{{ task.title }}</h3>
+
+    <p>
+      <strong>Description:</strong>
+      {{ task.description }}
+    </p>
+
+    <p>
+      <strong>Status:</strong>
+      {{ task.status }}
+    </p>
+
+    <p>
+      <strong>Priority:</strong>
+      {{ task.priority }}
+    </p>
+
+    <p>
+      <strong>Due Date:</strong>
+      {{ task.dueDate | date:'dd-MM-yyyy' }}
+    </p>
+  } @else {
+    <h3>Task not found</h3>
+  }
+
+  <a routerLink="/tasks">Back to Tasks</a>
+</div>
