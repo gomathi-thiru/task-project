@@ -1,0 +1,29 @@
+.details-container {
+  width: 400px;
+  margin: 50px auto;
+  padding: 25px;
+  box-shadow: 0 0 10px #ccc;
+  border-radius: 10px;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: blue;
+}
+
+a {
+  color: white;
+  background-color: #222;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a:hover {
+  background-color: #848688;
+  color: white;
+}
